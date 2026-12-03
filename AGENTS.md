@@ -1,6 +1,6 @@
 # Portfolio maintenance
 
-This is Dan Cohen's existing Hebrew portfolio draft. Make only the requested changes; preserve the design and other project content. Translate to English only when requested.
+This is Dan Cohen's existing bilingual portfolio. Make only the requested changes; preserve the design and other project content. Every page load starts in English (LTR); the navigation selector switches to Hebrew (RTL). Keep both language versions, project details, controls, captions, and accessibility labels in sync when editing copy. Do not persist a language preference across visits.
 
 The website source is index.html, styles.css, app.js and assets/. Do not publish source CV Word documents, temporary files, or unrelated workspace materials.
 
