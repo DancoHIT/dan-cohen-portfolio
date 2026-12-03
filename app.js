@@ -6,7 +6,6 @@ const siteTranslations={
   "ui3": "Skills & Tools",
   "ui4": "About",
   "ui5": "Contact <span aria-hidden=\"true\">↗</span>",
-  "ui6": "Pause background",
   "ui7": "Portfolio · Game Design & User Experience",
   "ui8": "Dan Cohen",
   "ui9": "<span class=\"role\">Game Design</span><span class=\"divider\" aria-hidden=\"true\">·</span><span class=\"role\">Unity Development</span><span class=\"divider\" aria-hidden=\"true\">·</span><span class=\"role\">UX/UI</span>",
@@ -82,8 +81,6 @@ const siteTranslations={
   "ui79": "A Spoonful of Style prototype — a styled table and a cream and green home page",
   "ui80": "Close project",
   "ui81": "Close image",
-  "pause": "Pause background",
-  "resume": "Play background",
   "language": "Language",
   "visuals": "Project Screenshots",
   "enlargeHint": "Select a screenshot to enlarge it",
@@ -101,7 +98,6 @@ const siteTranslations={
   "ui3": "כישורים וכלים",
   "ui4": "עליי",
   "ui5": "יצירת קשר <span aria-hidden=\"true\">↗</span>",
-  "ui6": "עצירת הרקע",
   "ui7": "תיק עבודות · עיצוב משחקים וחוויית משתמש",
   "ui8": "דן כהן",
   "ui9": "<span class=\"role\">גיים דיזיין</span><span class=\"divider\" aria-hidden=\"true\">·</span><span class=\"role\">פיתוח ב־<bdi dir=\"ltr\">Unity</bdi></span><span class=\"divider\" aria-hidden=\"true\">·</span><span class=\"role\"><bdi dir=\"ltr\">UX/UI</bdi></span>",
@@ -177,8 +173,6 @@ const siteTranslations={
   "ui79": "אב־הטיפוס כפית של סטייל — שולחן מעוצב ועמוד פתיחה בגווני קרם וירוק",
   "ui80": "סגירת הפרויקט",
   "ui81": "סגירת התמונה",
-  "pause": "עצירת הרקע",
-  "resume": "הפעלת הרקע",
   "language": "שפה",
   "visuals": "תיעוד חזותי",
   "enlargeHint": "לחיצה על צילום מסך תפתח תצוגה מוגדלת",
@@ -192,23 +186,7 @@ const siteTranslations={
 };
 let currentLanguage="en";
 const t=key=>siteTranslations[currentLanguage][key];
-let updateBackgroundControl=()=>{};
 const icon = name => `<svg aria-hidden="true"><use href="#${name}"/></svg>`;
-const backgroundVideo=document.querySelector('#background-video');
-const backgroundToggle=document.querySelector('#background-toggle');
-if(backgroundVideo&&backgroundToggle){
- const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
- let backgroundStopped=false;
- updateBackgroundControl=()=>{backgroundToggle.hidden=reducedMotion.matches;backgroundToggle.textContent=t(backgroundVideo.paused?'resume':'pause');backgroundToggle.setAttribute('aria-pressed',String(backgroundVideo.paused));};
- const syncBackground=()=>{backgroundVideo.muted=true;if(reducedMotion.matches||backgroundStopped||document.hidden)backgroundVideo.pause();else backgroundVideo.play().catch(()=>updateBackgroundControl());updateBackgroundControl();};
- backgroundToggle.addEventListener('click',()=>{backgroundStopped=!backgroundVideo.paused;syncBackground();});
- backgroundVideo.addEventListener('play',updateBackgroundControl);
- backgroundVideo.addEventListener('pause',updateBackgroundControl);
- backgroundVideo.addEventListener('error',()=>{backgroundToggle.hidden=true;});
- reducedMotion.addEventListener('change',syncBackground);
- document.addEventListener('visibilitychange',syncBackground);
- syncBackground();
-}
 const link = (url,text,type='secondary') => `<a class="button ${type}" href="${url}" target="_blank" rel="noopener">${text}${icon('external')}</a>`;
 const projectsHe = {
  postman:{
@@ -364,7 +342,6 @@ function setLanguage(language){
  document.querySelector('#language-label').textContent=t('language');
  const visible=document.querySelectorAll('[data-category]:not([hidden])').length;
  document.querySelector('.project-count').textContent=t('count').replace('{count}',visible);
- updateBackgroundControl();
  if(dialog.open)openProject(activeProjectId);
  if(mediaDialog.open){
   const image=document.querySelector('#media-image');
